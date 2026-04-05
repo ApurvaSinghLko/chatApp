@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "buildCommand": "npm install",
+  "startCommand": "npm start",
+  "envVars": [
+    {
+      "key": "MONGODB_URI",
+      "prompt": true
+    },
+    {
+      "key": "GOOGLE_CLIENT_ID",
+      "prompt": true
+    }
+  ]
+}

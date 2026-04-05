@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="ambient" aria-hidden="true"></div>
+    <div class="app-shell">
+        <header class="top-bar glass-panel">
+            <div class="top-pill" id="usernamePill">
+                <span class="top-pill-label">Username</span>
+                <span class="top-pill-value" id="usernameDisplay">—</span>
+            </div>
+            <div class="top-pill room-pill">
+                <span class="top-pill-label">Chat Room</span>
+                <button type="button" class="room-trigger" id="roomDropdownBtn" aria-expanded="false" aria-haspopup="true" aria-controls="roomDropdown">
+                    <span class="top-pill-value" id="roomChipText">—</span>
+                    <span class="chevron" aria-hidden="true"></span>
+                </button>
+                <div class="dropdown glass-panel" id="roomDropdown" role="menu" hidden>
+                    <p class="dropdown-heading">Chatroom history</p>
+                    <div id="roomHistoryList" class="room-history-list"></div>
+                    <button type="button" class="dropdown-action" id="enterNewChatroomBtn">Enter a new chatroom</button>
+                </div>
+            </div>
+        </header>
+
+        <section class="view view-setup glass-panel" id="setupView" aria-label="Sign in and join">
+            <p class="setup-hint" id="userInfo">Sign in to start chatting.</p>
+            <div class="setup-stack">
+                <div class="glass-tile google-tile">
+                    <div id="googleSignInButton"></div>
+                </div>
+                <div class="setup-room-picker-wrap" id="setupRoomPickerWrap" hidden>
+                    <div class="setup-room-pill glass-panel">
+                        <span class="top-pill-label">Chat Room</span>
+                        <button type="button" class="room-trigger" id="setupRoomDropdownBtn" aria-expanded="false" aria-haspopup="true" aria-controls="setupRoomDropdown">
+                            <span class="top-pill-value" id="setupRoomChipText">—</span>
+                            <span class="chevron" aria-hidden="true"></span>
+                        </button>
+                        <div class="dropdown glass-panel" id="setupRoomDropdown" role="menu" hidden>
+                            <p class="dropdown-heading">Chatroom history</p>
+                            <div id="setupRoomHistoryList" class="room-history-list"></div>
+                        </div>
+                    </div>
+                </div>
+                <label class="sr-only" for="roomInput">Chat room name</label>
+                <input type="text" id="roomInput" class="glass-field" placeholder="enter the name of chatroom" autocomplete="off">
+                <button type="button" class="glass-button primary" id="joinBtn">Enter room</button>
+            </div>
+            <button type="button" class="text-button" id="signOutBtn" hidden>Sign out</button>
+        </section>
+
+        <section class="view view-chat" id="chatView" hidden aria-label="Messages">
+            <div class="messages-scroll" id="chatBox"></div>
+            <p class="typing-status" id="typingIndicator" hidden></p>
+            <footer class="composer glass-panel">
+                <label class="sr-only" for="message">Message</label>
+                <input type="text" id="message" class="glass-field grow" placeholder="type a message" autocomplete="off">
+                <button type="button" class="glass-button send" id="sendBtn">Send</button>
+            </footer>
+        </section>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
